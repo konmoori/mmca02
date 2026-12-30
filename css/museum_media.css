@@ -1,0 +1,793 @@
+@charset "UTF-8";
+
+/* =========================================================
+   1024 이하
+   ========================================================= */
+@media (max-width: 1024px) {
+  /* cursor off */
+  .cursor-ring,
+  .cursor-dot {
+    display: none !important;
+  }
+
+  body,
+  * {
+    cursor: auto !important;
+  }
+
+  /* intro cube */
+  .intro_scene {
+    height: 320vh;
+  }
+
+  .cube_stage {
+    width: min(78vw, 540px);
+    height: auto;
+    aspect-ratio: 1000 / 560;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .cube {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cube_face {
+    width: 100%;
+    height: 100%;
+  }
+
+  .face_seoul {
+    transform: rotateY(0deg) translateZ(calc(min(78vw, 540px) / 2));
+  }
+
+  .face_deoksugung {
+    transform: rotateY(90deg) translateZ(calc(min(78vw, 540px) / 2));
+  }
+
+  .face_gwacheon {
+    transform: rotateY(180deg) translateZ(calc(min(78vw, 540px) / 2));
+  }
+
+  .face_cheongju {
+    transform: rotateY(-90deg) translateZ(calc(min(78vw, 540px) / 2));
+  }
+
+  .cube_label {
+    font-size: clamp(68px, 10vw, 120px);
+  }
+
+  /* layout */
+  .exhibit_wrap {
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+
+  .exhibit_section .exhibit_inner {
+    width: 100%;
+    padding: 70px 48px;
+    box-sizing: border-box;
+  }
+
+  .exhibit_section.side_scroll .exhibit_inner {
+    min-height: auto;
+  }
+
+  .exhibit_section.side_scroll .exhibit_head {
+    width: 100%;
+    margin: 0 auto 20px;
+    padding: 56px 48px 20px;
+    box-sizing: border-box;
+  }
+
+  /* head */
+  .exhibit_label {
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+
+  .exhibit_name {
+    font-size: 52px;
+    line-height: 1.08;
+    padding-top: 0;
+  }
+
+  .exhibit_tabs {
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .exhibit_tabs button {
+    font-size: 20px;
+    padding-bottom: 8px;
+  }
+
+  /* side scroll card */
+  .exhibit_track {
+    padding-top: 16px;
+  }
+
+  .exhibit_section.side_scroll .card_item {
+    width: 100vw;
+    min-width: 60vh;
+    height: auto;
+    min-height: 60vh;
+    margin: 0;
+    padding: 0 48px 40px;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
+  .card_item {
+    gap: 28px;
+    margin: 0 0 80px;
+    padding: 0;
+  }
+
+  .card_poster,
+  .exhibit_section.side_scroll .card_item > .card_poster {
+    width: 280px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .exhibit_section.side_scroll .card_content {
+    flex: 1;
+    max-width: none;
+  }
+
+  /* text */
+  .card_title {
+    font-size: 44px;
+    line-height: 1.14;
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .card_meta {
+    margin-bottom: 14px;
+  }
+
+  .card_meta li {
+    gap: 10px;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .card_meta i {
+    font-size: 18px;
+  }
+
+  .card_desc {
+    max-width: 100%;
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* ticket */
+  .card_ticket {
+    margin-top: 18px;
+  }
+
+  .ticket_main {
+    font-size: 16px;
+    padding: 7px 12px;
+    border-radius: 4px;
+  }
+
+  .ticket_stub {
+    padding: 7px 9px;
+    border-radius: 4px;
+  }
+
+  .ticket_stub i {
+    font-size: 18px;
+  }
+
+  /* highlight */
+  .card_highlights {
+    margin-top: 20px;
+  }
+
+  .card_highlights strong {
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+
+  .highlight_list {
+    gap: 10px;
+  }
+
+  .highlight_item {
+    width: min(22vw, 180px);
+    height: 110px;
+  }
+
+  /* empty */
+  .exhibit_empty {
+    padding: 120px 0;
+  }
+
+  .exhibit_empty h3 {
+    font-size: 44px;
+    margin-bottom: 24px;
+  }
+
+  .exhibit_empty p {
+    font-size: 22px;
+  }
+
+  /* top button */
+  .top_btn {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .top_btn a {
+    width: 52px;
+    height: 52px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   768 이하
+   ========================================================= */
+@media (max-width: 768px) {
+  .intro_scene {
+    height: 260vh;
+  }
+
+  .exhibit_section .exhibit_inner {
+    padding: 56px 28px;
+  }
+
+  .exhibit_section.side_scroll .exhibit_head {
+    padding: 44px 28px 18px;
+  }
+
+  .exhibit_name {
+    font-size: 40px;
+  }
+
+  .exhibit_label {
+    font-size: 18px;
+  }
+
+  .exhibit_tabs button {
+    font-size: 16px;
+  }
+
+  .exhibit_section.side_scroll .card_item,
+  .card_item {
+    padding: 0 28px 32px;
+    gap: 20px;
+  }
+
+  .card_poster,
+  .exhibit_section.side_scroll .card_item > .card_poster {
+    width: 220px;
+  }
+
+  .card_title {
+    font-size: 32px;
+  }
+
+  .card_meta li {
+    font-size: 14px;
+  }
+
+  .card_desc {
+    font-size: 14px;
+  }
+
+  .highlight_item {
+    width: 140px;
+    height: 88px;
+  }
+
+  .exhibit_empty h3 {
+    font-size: 34px;
+  }
+
+  .exhibit_empty p {
+    font-size: 18px;
+  }
+}
+
+/* =========================================================
+   480 이하 - 모바일 전용
+   ========================================================= */
+.mobile_slider {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  /* desktop cube hide */
+  .intro_scene,
+  .cube_pin,
+  .cube_stage,
+  .cube,
+  .cube_face {
+    display: none !important;
+  }
+
+  /* mobile slider */
+  .mobile_slider {
+    display: block;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 88px auto 20px;
+  }
+
+  .mobile_slider_inner {
+    width: 100%;
+  }
+
+  .mobile_slider_track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0;
+    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .mobile_slider_track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile_slider_item {
+    flex: 0 0 100%;
+    height: 200px;
+    position: relative;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #1f1f1f;
+    scroll-snap-align: center;
+  }
+
+  .mobile_slider_item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mobile_slider_name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .mobile_slider_item.is_active {
+    outline: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* exhibit wrap */
+  .exhibit_wrap {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    width: calc(100% - 32px) !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+    padding: 0 0 40px !important;
+    background: #1f1f1f;
+  }
+
+  .exhibit_wrap .exhibit_section {
+    display: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #1f1f1f;
+  }
+
+  .exhibit_wrap .exhibit_section.is_mobile_active {
+    display: block !important;
+  }
+
+  /* reset side scroll */
+  .exhibit_wrap .exhibit_section.side_scroll,
+  .exhibit_wrap .exhibit_section.side_scroll .exhibit_inner,
+  .exhibit_wrap .exhibit_sticky,
+  .exhibit_wrap .exhibit_scroll {
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .exhibit_wrap .exhibit_section .exhibit_inner {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .exhibit_wrap .exhibit_track {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 40px !important;
+    padding-top: 0 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  /* head */
+  .exhibit_wrap .exhibit_head {
+    width: 100% !important;
+    position: relative !important;
+    padding: 20px 0 0 !important;
+    margin: 0 0 18px !important;
+    text-align: left !important;
+    background: transparent !important;
+  }
+
+  .exhibit_wrap .exhibit_head_left {
+    align-items: flex-start !important;
+  }
+
+  .exhibit_wrap .exhibit_label {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    color: #cfcfcf !important;
+    margin: 0 0 4px !important;
+  }
+
+  .exhibit_wrap .exhibit_name {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    padding: 0 !important;
+  }
+
+  .exhibit_wrap .exhibit_tabs {
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    margin-top: 12px !important;
+  }
+
+  .exhibit_wrap .exhibit_tabs button {
+    font-size: 13px !important;
+    line-height: 1 !important;
+    color: #9d9d9d !important;
+    padding: 0 0 4px !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  .exhibit_wrap .exhibit_tabs button.is_active {
+    color: #fff !important;
+    border-bottom: 1px solid #fff !important;
+  }
+
+  /* card */
+  .exhibit_wrap .card_item {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .exhibit_wrap .card_poster,
+  .exhibit_wrap .exhibit_section.side_scroll .card_item > .card_poster {
+    width: 100% !important;
+    max-width: 220px !important;
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .exhibit_wrap .card_poster img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 3 / 4 !important;
+    object-fit: cover !important;
+  }
+
+  .exhibit_wrap .card_content,
+  .exhibit_wrap .exhibit_section.side_scroll .card_content {
+    width: 100% !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+
+  .exhibit_wrap .card_title {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    font-weight: 600 !important;
+    color: #fff !important;
+    margin-bottom: 10px !important;
+    letter-spacing: 0 !important;
+    word-break: keep-all !important;
+  }
+
+  .exhibit_wrap .card_meta {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .exhibit_wrap .card_meta li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: #f3f3f3 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .exhibit_wrap .card_meta i {
+    font-size: 13px !important;
+    margin-top: 1px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .exhibit_wrap .card_desc {
+    max-width: 100% !important;
+    margin-top: 8px !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    color: #bdbdbd !important;
+  }
+
+  /* highlight hide */
+  .exhibit_wrap .card_highlights,
+  .exhibit_wrap .highlight_list,
+  .exhibit_wrap .highlight_item {
+    display: none !important;
+  }
+
+  /* ticket */
+  .exhibit_wrap .card_ticket {
+    display: inline-flex !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    margin-top: 10px !important;
+    transform: none !important;
+  }
+
+  .exhibit_wrap .ticket_main,
+  .exhibit_wrap .ticket_stub {
+    height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+  }
+
+  .exhibit_wrap .ticket_main {
+    padding: 0 12px !important;
+    background: #fff !important;
+    color: #111 !important;
+    border-radius: 3px 0 0 3px !important;
+    border-right: 0 !important;
+  }
+
+  .exhibit_wrap .ticket_stub {
+    padding: 0 8px !important;
+    background: #fff !important;
+    color: #111 !important;
+    border-left: 1px dashed #111 !important;
+    border-radius: 0 3px 3px 0 !important;
+  }
+
+  .exhibit_wrap .ticket_stub i {
+    font-size: 13px !important;
+  }
+
+  /* empty */
+  .exhibit_wrap .exhibit_empty {
+    padding: 36px 0 10px !important;
+    text-align: left !important;
+  }
+
+  .exhibit_wrap .exhibit_empty h3 {
+    margin-bottom: 10px !important;
+    font-size: 18px !important;
+    color: #fff !important;
+  }
+
+  .exhibit_wrap .exhibit_empty p {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    color: #bdbdbd !important;
+  }
+
+  .top_btn {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   360 이하
+   ========================================================= */
+@media (max-width: 360px) {
+  .mobile_slider,
+  .exhibit_wrap {
+    width: calc(100% - 24px) !important;
+  }
+
+  .mobile_slider_item {
+    height: 180px;
+  }
+
+  .mobile_slider_name {
+    font-size: 24px;
+  }
+
+  .exhibit_wrap .card_poster,
+  .exhibit_wrap .exhibit_section.side_scroll .card_item > .card_poster {
+    max-width: 180px !important;
+  }
+
+  .exhibit_wrap .card_title {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width: 481px) {
+  body:not(.menu_open) {
+    overflow-x: clip;
+  }
+  .exhibit_section .exhibit_inner {
+    max-width: 100%;
+  }
+  .exhibit_section.side_scroll .exhibit_inner {
+    min-height: 0;
+  }
+  .exhibit_sticky {
+    overflow: clip;
+    justify-content: center;
+    padding-bottom: var(--museum-head-height, 0px);
+  }
+  .exhibit_section.side_scroll .exhibit_head {
+    width: 100%;
+    padding: 0 6vw 5vh;
+    margin: 0;
+    display: flex;
+    align-items: end;
+    gap: 4vw;
+  }
+  .exhibit_label {
+    font-size: clamp(14px, 1.4vw, 22px);
+    margin: 0 0 4px;
+  }
+  .exhibit_name {
+    font-size: clamp(28px, 4vw, 60px);
+  }
+  .exhibit_tabs {
+    margin-top: 0;
+    gap: 2vw;
+  }
+  .exhibit_tabs button {
+    font-size: clamp(14px, 1.5vw, 24px);
+    padding-bottom: 4px;
+  }
+  .exhibit_scroll {
+    flex: none;
+  }
+  .exhibit_track {
+    padding: 0;
+    align-items: center;
+  }
+  .exhibit_section.side_scroll .exhibit_track .card_item {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0 6vw;
+    gap: 4vw;
+    align-items: center;
+  }
+  .exhibit_section.side_scroll .card_item > .card_poster {
+    width: min(30vw, 39vh, 420px);
+  }
+  .card_title {
+    font-size: clamp(22px, min(4vw, 5vh), 68px);
+    margin-bottom: 1.5vh;
+    overflow-wrap: anywhere;
+  }
+  .card_meta,
+  .card_desc {
+    margin: 1vh 0;
+  }
+  .card_ticket,
+  .card_highlights {
+    margin-top: 1.5vh;
+  }
+  .card_highlights {
+    width: 100%;
+  }
+  .highlight_item {
+    flex: 1 1 0;
+    min-width: 0;
+    height: min(10vw, 16vh);
+  }
+}
+@media (min-width: 481px) and (max-height: 600px) {
+  .card_highlights,
+  .exhibit_label {
+    display: none;
+  }
+  .card_meta li,
+  .card_desc {
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.cube_controls {
+  display: none;
+}
+@media (min-width: 481px) and (max-width: 1024px) {
+  .cube_controls {
+    position: absolute;
+    bottom: 4vh;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+  }
+  .cube_controls button {
+    color: white;
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+  }
+  .cube_controls [aria-pressed] {
+    font-size: 12px;
+    opacity: 0.45;
+  }
+  .cube_controls [aria-pressed="true"] {
+    opacity: 1;
+  }
+  .cube {
+    touch-action: pan-y;
+  }
+  .cube_stage {
+    width: min(78vw, 540px, 108vh);
+  }
+  .face_seoul {
+    transform: rotateY(0deg) translateZ(min(39vw, 270px, 54vh));
+  }
+  .face_deoksugung {
+    transform: rotateY(90deg) translateZ(min(39vw, 270px, 54vh));
+  }
+  .face_gwacheon {
+    transform: rotateY(180deg) translateZ(min(39vw, 270px, 54vh));
+  }
+  .face_cheongju {
+    transform: rotateY(-90deg) translateZ(min(39vw, 270px, 54vh));
+  }
+}
