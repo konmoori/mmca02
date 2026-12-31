@@ -1,5 +1,12 @@
 @charset "utf-8";
 
+/* 티켓과 핀 애니메이션의 화면 밖 영역을 문서 너비에서 제외한다. */
+html { overflow-x: hidden; }
+body { overflow-x: hidden; }
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
+
 /* 모바일 전용 요소 — 기본 숨김 */
 .shop_mobile {
   display: none;
