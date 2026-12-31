@@ -390,3 +390,114 @@
 @media (max-width: 1024px) {
   .slide_meta_col { gap: 10px; }
 }
+
+/* 세로 연도와 skip을 실제 작품 영역 높이 안에 배치 */
+@media (min-width: 1025px) {
+  .slide_meta_col {
+    justify-content: center;
+    gap: min(29vh, 320px);
+  }
+  .slide_year {
+    flex-shrink: 0;
+    font-size: min(96px, 11vh);
+    line-height: 1;
+  }
+  .history_title {
+    flex: none;
+    font-size: min(var(--h2), 10vh);
+    padding: 2vh 7vw;
+  }
+  .history_section {
+    padding: 4vh 7vw;
+    gap: 5vh;
+  }
+  .history_slider_wrap {
+    flex: none;
+    margin-bottom: 0;
+  }
+  .poster_item img {
+    height: min(300px, 39vh);
+    width: min(220px, 28.6vh);
+  }
+  .slide_artworks img {
+    width: min(350px, 28vw);
+    height: min(150px, 16vh);
+  }
+}
+@media (max-width: 1024px) {
+  .slide_layout {
+    padding-inline: 6vw;
+  }
+  .history_section {
+    flex: none;
+    padding: clamp(38px, 7vw, 80px) 6vw;
+  }
+  .history_slider_wrap {
+    margin-bottom: 0;
+    padding-block: 10px;
+  }
+}
+
+/* 아티스트 하단 지점 안내와 링크, 워드마크 */
+footer .f_logo span {
+  font-size: min(600px, 30vw);
+}
+@media (max-width: 1440px) {
+  footer .f_top {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4vw;
+    padding: 6vw 5vw 0;
+  }
+  footer :is(.f_left, .f_right) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 28px 2vw;
+    align-items: start;
+  }
+  footer .f_left {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  footer :is(.branch, .f_right_col) {
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  footer :is(.branch_name, .f_right_col h4) {
+    font-size: clamp(16px, 1.55vw, 21px);
+    letter-spacing: -.03em;
+  }
+  footer .branch p, footer .branch p.tel, footer .f_right_col ul li a {
+    font-size: clamp(12px, 1.1vw, 16px);
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  footer .copyright {
+    padding: 18px min(116px, 12vw) 0;
+    font-size: clamp(11px, 1vw, 14px);
+    line-height: 1.5;
+  }
+}
+@media (max-width: 1100px) {
+  footer .f_top {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  footer .f_left {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  footer .f_top {
+    grid-template-columns: 1fr;
+    padding: 40px 7vw 0;
+    gap: 36px;
+  }
+  footer :is(.f_left, .f_right) {
+    column-gap: 6vw;
+  }
+}
