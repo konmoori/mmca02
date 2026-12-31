@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(max-width: 1024px)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger || !window.Lenis) {
+    location.replace('main.html' + location.search + location.hash);
+    return;
+  }
   history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
@@ -51,6 +56,19 @@ document.addEventListener('DOMContentLoaded', () => {
     return (window.innerHeight * value) / 100;
   }
 
+  let finishing = false;
+  function finish_intro() {
+    if (finishing || is_redirecting) return;
+    finishing = true;
+    const logo = document.querySelector('.logo_orange');
+    if (!logo) return go_to_main();
+    // 실제 스크롤 끝에서는 onLeave가 발생하지 않을 수 있다.
+    gsap.fromTo(logo, {opacity: 0}, {
+      opacity: 1, duration: 0.5, repeat: 3, yoyo: true,
+      delay: 0.5, onComplete: go_to_main,
+    });
+  }
+
   function on_scroll() {
     const max_scroll =
       document.documentElement.scrollHeight - window.innerHeight;
@@ -58,6 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (max_scroll <= 0) return;
 
     const progress = window.scrollY / max_scroll;
+
+    if (progress >= 0.98) finish_intro();
 
     const stage_1 = ease_out_expo(range(progress, 0, 2));
     draw_paths.forEach((path) => {
@@ -98,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       duration: 0.8,
       ease: 'power2.inOut',
       onComplete: () => {
-        window.location.href = 'main.html';
+        window.location.replace('main.html' + location.search + location.hash);
       },
     });
   }
@@ -257,44 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ScrollTrigger.refresh();
       document.body.classList.add('is_ready');
 
-      ScrollTrigger.create({
-        trigger: '.scroll_spacer',
-        start: '85% top',
-        once: true,
-        onEnter: () => {
-          const orange_logo = document.querySelector('.logo_orange');
-          if (!orange_logo) return;
-
-          let is_orange = false;
-          let count = 0;
-          const max_count = 4;
-
-          const interval_id = setInterval(() => {
-            is_orange = !is_orange;
-
-            gsap.to(orange_logo, {
-              opacity: is_orange ? 1 : 0,
-              duration: 0.5,
-            });
-
-            count += 1;
-
-            if (count >= max_count) {
-              clearInterval(interval_id);
-            }
-          }, 500);
-        },
-      });
-
-      ScrollTrigger.create({
-        trigger: '.scroll_spacer',
-        start: 'top top',
-        end: 'bottom bottom',
-        once: true,
-        onLeave: () => {
-          go_to_main();
-        },
-      });
+      on_scroll();
     });
   }
 
@@ -305,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => {
     clearTimeout(resize_timer);
     resize_timer = setTimeout(() => {
-      build_timeline();
+      if (!finishing && !is_redirecting) build_timeline();
     }, 200);
   });
 
