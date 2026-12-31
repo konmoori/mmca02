@@ -506,11 +506,13 @@ document.addEventListener("DOMContentLoaded", () => {
     qsa(".p").forEach((el, i) => {
       shopTL.to(el, { opacity: 1, scale: 1, x: scaledPositions[i].x, y: scaledPositions[i].y, rotation: scaledPositions[i].r, ease: "expo.out", duration: 0.7 }, 0.25);
     });
+    // 터치에서는 상품의 위치와 투명도만 바꿔 역스크롤 시 페인트 비용을 줄인다.
+    if (touch) return;
     shopTL.to(".glass_front", { background: "rgba(255, 255, 255, 0.95)", boxShadow: "0 0 40px 20px rgba(255,255,255,0.4), 0 0 100px 40px rgba(255,255,255,0.2)", backdropFilter: "blur(0px)", duration: 0.4 }, 0.25);
     shopTL.to(".glass_front h2", { color: "#000", duration: 0.3 }, 0.3);
     shopTL.to(".glass_front p", { color: "#555", duration: 0.3 }, 0.3);
-    if (!touch) shopTL.to(".glow_bg", { opacity: 0.7, scale: 1.8, filter: "blur(80px)", duration: 0.5 }, 0.25);
-    if (!touch) shopTL.to(".glass_box", { scale: 1.04, z: 80, duration: 0.8, ease: "power3.out" }, 0.25);
+    shopTL.to(".glow_bg", { opacity: 0.7, scale: 1.8, filter: "blur(80px)", duration: 0.5 }, 0.25);
+    shopTL.to(".glass_box", { scale: 1.04, z: 80, duration: 0.8, ease: "power3.out" }, 0.25);
   });
   /* =========================================================
    * 13. 커서 UI
@@ -519,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const dot = document.getElementById("cursorDot");
 
   const glassBox = qs(".glass_box");
-  if (glassBox && ring && dot) {
+  if (glassBox && ring && dot && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     glassBox.addEventListener("mouseenter", () => {
       ring?.classList.add("shop-hover");
       dot.style.opacity = "0";

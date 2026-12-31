@@ -786,3 +786,9 @@
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='5' fill='white' stroke='%23222'/%3E%3C/svg%3E") 6 6, auto !important;
   }
 }
+
+/* 푸터 워드마크는 기기 폭 안에 네 글자가 모두 보이게 한다. */
+footer .f_logo span {
+  font-size: min(600px, 30vw);
+  line-height: 1.06;
+}

@@ -439,9 +439,6 @@
 }
 
 /* 아티스트 하단 지점 안내와 링크, 워드마크 */
-footer .f_logo span {
-  font-size: min(600px, 30vw);
-}
 @media (max-width: 1440px) {
   footer .f_top {
     display: grid;

@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const topBtn = document.querySelector('.top_btn');
 
   window.addEventListener('scroll', () => {
-    topBtn.classList.toggle('active', window.scrollY > 300);
+    topBtn?.classList.toggle('active', window.scrollY > 300);
   });
 
   /* ── 헤더 shrink / hide ── */

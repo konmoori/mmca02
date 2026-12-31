@@ -1005,3 +1005,24 @@ body { overflow-x: hidden; }
   .info_wrap .label { margin-bottom: 8px; font-size: 18px; }
   .info_block .day, .info_block .time, .price { font-size: 15px; }
 }
+
+/* 터치 스크롤 시 고정 헤더와 샵의 배경을 매 프레임 다시 흐리지 않는다. */
+@media (pointer: coarse), (max-width: 1024px) {
+  .header.shrink, .header.shrink .nav_bottom,
+  .shop .glass_front {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .shop .glass_front {
+    background: rgba(255, 255, 255, .95);
+  }
+  .shop .glass_front h2 { color: #000; }
+  .shop .glass_front p { color: #555; }
+  .shop .glass_box::before, .shop .glow_bg { display: none; }
+  .shop .glass_box { transform-style: flat; }
+  .shop .shop_sticky { perspective: none; }
+  .shop .p { will-change: auto; }
+}
+@media (min-width: 481px) and (max-width: 1024px) {
+  .shop_sticky { position: relative; }
+}
